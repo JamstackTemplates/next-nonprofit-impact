@@ -1,0 +1,42 @@
+import { pageMetadata } from '../../lib/metadata';
+import { Issue, Lede, PageHead, PageTitle } from '../../components/page-head';
+import { TallyMarks } from '../../components/print-art';
+import { Heading, Paragraph, Spread, TextAction } from '../../components/print-layout';
+import { RoleBoard } from '../../components/role-board';
+import { HubBand, OrientationSpread, Step, Steps } from '../../components/volunteer-spreads';
+
+export const metadata = pageMetadata('/volunteer/', 'Volunteer', 'Find an Open Hands volunteer role, choose an orientation and get directions to the Volunteer Hub in Providence.');
+
+export default function VolunteerPage() {
+  return <>
+    <PageHead art={<TallyMarks className="mx-auto w-[60%] max-w-39 -rotate-8 text-accent-ink drop-shadow-[4px_4px_0_var(--sun)]" />}>
+      <Issue>Volunteer</Issue>
+      <PageTitle>Lend a hand</PageTitle>
+      <Lede>Pack groceries for two hours, read with a child each week, or join a crew for the winter. Find a role that fits your time.</Lede>
+    </PageHead>
+
+    <Spread>
+      <Heading>How it works</Heading>
+      <Steps>
+        <Step number={1} icon="hand" title="Pick a role">Look through the flyers for the time, age and skills each team needs.</Step>
+        <Step number={2} icon="calendar" title="Come to an orientation">Meet the team at the Volunteer Hub and talk through what you’d like to do.</Step>
+        <Step number={3} icon="heart" title="Plan your first shift">We’ll arrange a first shift with your team after orientation.</Step>
+      </Steps>
+    </Spread>
+
+    <RoleBoard programLabel="Program" commitmentLabel="Commitment">
+      <Heading>Volunteer noticeboard</Heading>
+    </RoleBoard>
+
+    <OrientationSpread>
+      <Heading>Orientation dates</Heading>
+      <Paragraph>Drop by the Volunteer Hub to meet the team and ask about a role.</Paragraph>
+    </OrientationSpread>
+
+    <HubBand>
+      <Heading>Visit the Volunteer Hub</Heading>
+      <Paragraph>Come by during opening hours for drop-in orientation or donation drop-off.</Paragraph>
+      <div className="mt-5 text-sun"><TextAction href="/contact/">Ask about a role</TextAction></div>
+    </HubBand>
+  </>;
+}

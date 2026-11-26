@@ -1,7 +1,8 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Open Hands Foundation",
+  "description": "Open Hands Foundation feeds families, tutors young readers, warms homes and mentors first-time workers across Providence. See our impact, volunteer or give.",
+  "domain": "next-nonprofit-impact.jamstacks.net",
+  "timeZone": "America/New_York",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"

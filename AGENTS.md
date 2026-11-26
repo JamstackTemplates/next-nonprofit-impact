@@ -3,8 +3,8 @@
 ## Working preferences
 
 Work on the current branch, preserve existing changes and leave changes uncommitted unless asked.
-Do not push, change remote settings or deploy without instructions. Replace sample content with the
-owner's real details. This is a self-contained static website; it does not require the starter or portal
+Do not push, change remote settings or deploy without instructions. The Open Hands Foundation
+gallery demo uses fictitious details. Customer sites replace them with the owner's real details. This is a self-contained static website; it does not require the starter or portal
 repository at runtime. See README.md for local preview and publishing steps.
 
 ## Building a new website
@@ -17,13 +17,15 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
-site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
+`content/business.ts` owns the shared name, contact details, hub address and hours, and enquiries copy.
+Write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
-own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
-for values the site reads programmatically, including contact details and structured collections.
-Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
+own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/` for values the site reads programmatically.
+`content/programs.ts` owns programs and their anchors. `content/impact.ts` owns the annual figures,
+allocation and milestones. `content/stories.ts` owns the participant stories. `content/volunteer.ts`
+owns roles, openings and orientation dates. `content/giving.ts` owns giving levels, ways and FAQs.
+`tests/content.test.ts` validates IDs, required fields, prices, availability and references with
+item-specific failures. Document owner-edit fields in README.md. Rename in content and
 site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.

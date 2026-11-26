@@ -1,0 +1,19 @@
+{
+  "name": "Nonprofit Impact",
+  "description": "Hopeful, impact-driven nonprofit, with mission, programs, impact stats, volunteer roles and how to give.",
+  "tech": "next",
+  "type": "nonprofit",
+  "style": "impact",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

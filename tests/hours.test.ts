@@ -29,3 +29,13 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
   assert.throws(() => validateHours(hours.slice(1)), /Monday/);
   assert.throws(() => validateHours(hours.map(x => x.day === 'Tuesday' ? { ...x, closes: undefined } : x)), /Tuesday/);
 });
+
+test('Volunteer Hub closes on Sunday and at 13:00 Saturday in Providence', async () => {
+  const { business } = await import('../content/business.ts');
+  const atHub = (date: string) => openingLabel(business.hub.hours, 'America/New_York', new Date(date));
+  assert.equal(atHub('2026-11-28T17:59:00Z'), 'Open now · until 13:00');
+  assert.equal(atHub('2026-11-28T18:00:00Z'), 'Closed · opens Monday at 09:00');
+  assert.equal(atHub('2026-11-29T15:00:00Z'), 'Closed · opens Monday at 09:00');
+  assert.equal(atHub('2026-03-08T14:00:00Z'), 'Closed · opens Monday at 09:00');
+  assert.equal(atHub('2026-11-01T15:00:00Z'), 'Closed · opens Monday at 09:00');
+});

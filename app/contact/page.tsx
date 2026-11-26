@@ -1,34 +1,32 @@
-import type { Metadata } from 'next';
 import { business } from '../../content/business';
-import { CopyEmail } from '../../components/copy-email';
-import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
-import { PageHead } from '../../components/page-head';
-import { absoluteUrl } from '../../lib/paths';
-import { site } from '../../lib/site';
+import { pageMetadata } from '../../lib/metadata';
+import { ContactCards, ContactHeading, ContactLetter, ContactSpread, EmailFallback, LetterHeading, MessageTips } from '../../components/contact-spread';
+import { Issue, Lede, PageHead, PageTitle } from '../../components/page-head';
+import { InkIcon } from '../../components/print-art';
+import { Paragraph } from '../../components/print-layout';
 
-export const metadata: Metadata = { title: 'Contact', description: business.enquiries.introduction,
-  alternates: { canonical: absoluteUrl('/contact/') } };
+export const metadata = pageMetadata('/contact/', 'Contact', business.enquiries.introduction);
 
 export default function ContactPage() {
-  const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
   return <>
-    <PageHead eyebrow="Contact" title={business.enquiries.title}><p>{business.enquiries.introduction}</p></PageHead>
-    <div className="wrap grid gap-10 pb-12 md:grid-cols-2">
-      <section aria-label="Enquiry form">
-        {hosted ? <JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} />
-          : <div className="rounded-ui border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold">Write to us directly</h2>
-            <p className="mt-3 text-muted">The enquiry form is not connected. Please use the email address alongside.</p>
-          </div>}
-      </section>
-      <aside aria-label="Contact details" className="grid content-start gap-4">
-        <h2 className="text-xl font-bold">Email</h2>
-        <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>{business.email}</a>
-        <div className="flex flex-wrap items-center gap-3"><CopyEmail email={business.email} /></div>
-        {business.phone ? <p><a className="text-link" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>{business.phone}</a></p> : null}
-        <h2 className="mt-3 text-xl font-bold">Useful to include</h2>
-        <ul className="list-disc space-y-2 pl-5 text-muted">{business.enquiries.usefulToInclude.map(tip => <li key={tip}>{tip}</li>)}</ul>
-      </aside>
-    </div>
+    <PageHead art={<InkIcon name="envelope" className="mx-auto w-[55%] max-w-40 -rotate-7 text-accent-ink" />}>
+      <Issue>Contact</Issue>
+      <PageTitle>Drop us a line</PageTitle>
+      <Lede>{business.enquiries.introduction}</Lede>
+    </PageHead>
+
+    <ContactSpread>
+      <ContactLetter fallback={<EmailFallback>Write to us directly</EmailFallback>}>
+        <LetterHeading>Send an enquiry</LetterHeading>
+        <Paragraph>{business.enquiries.response}</Paragraph>
+        <MessageTips title="What to include">
+          <li>The role, program or giving option you have in mind</li>
+          <li>Your availability or preferred orientation date</li>
+          <li>Your organisation, if you’re writing as a partner</li>
+          <li>A phone number if you’d prefer a call</li>
+        </MessageTips>
+      </ContactLetter>
+      <ContactCards><ContactHeading>{business.hub.name}</ContactHeading></ContactCards>
+    </ContactSpread>
   </>;
 }
