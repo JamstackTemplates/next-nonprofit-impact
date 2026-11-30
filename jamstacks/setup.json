@@ -1,0 +1,419 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Organisation name",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your organisation and the people it supports.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        },
+        "description": "Use the country code for a number visitors can call from abroad."
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "A city or region served by your organisation."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Volunteer Hub address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Hub or office hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "content/business.ts": "e115d6802118da00319fcd5fba13b9d1337ac0dcc093b1567ccb92382930d572",
+    "content/programs.ts": "ec1b69ef224c642afd76fa965736f342809df52251df4c30ed5665cbd38b08f1",
+    "site.config.json": "eaa2ab5a146eb3918364381ed55f28a60606989a58ae44da01ec798f92255437"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Many hands, one neighbourhood.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"We turn small gifts and spare hours into groceries, reading help, warm homes and first paycheques — right here in Providence.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@openhandsfoundation.org\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+1 401 555 0147\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Providence\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"2nd floor, 60 Fountain Street\\nProvidence\\nRI\\n02903\\nUS\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]+)\\n(?<city>[^\\n]+)\\n(?<region>[^\\n]*)\\n(?<postcode>[^\\n]*)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postcode",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 09:00–17:00; Sa 09:00–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[0-9:–]+); Sa (?<saturday>[0-9:–]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "file": "content/business.ts",
+      "find": "\"We turn small gifts and spare hours into groceries, reading help, warm homes and first paycheques — right here in Providence.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "replace": "We turn small gifts and spare hours into groceries, reading help, warm homes and first paycheques for our neighbours."
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"Providence\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "fromField": "address.addressLocality"
+    },
+    {
+      "file": "content/business.ts",
+      "find": "\"A two-minute walk from Kennedy Plaza.\"",
+      "format": "tsValue",
+      "whenChanged": [
+        "address"
+      ],
+      "replace": ""
+    },
+    {
+      "file": "content/programs.ts",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "format": "tsValue",
+      "find": "\"Six rotating stops in the West End, South Side and Olneyville\"",
+      "replace": "Enquire about the nearest pantry stop and its schedule."
+    },
+    {
+      "file": "content/programs.ts",
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "format": "tsValue",
+      "find": "\"Clients’ homes across Providence\"",
+      "replace": "At participating households’ homes"
+    }
+  ]
+}

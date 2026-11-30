@@ -1,3 +1,5 @@
+import { serviceArea } from '../../content/business';
+import { site } from '../../lib/site';
 import { reportYear } from '../../content/impact';
 import { pageMetadata } from '../../lib/metadata';
 import { DollarAllocation, ImpactTally } from '../../components/impact-print';
@@ -10,9 +12,9 @@ export const metadata = pageMetadata('/impact/', `${reportYear} Impact Report`, 
 export default function ImpactPage() {
   return <>
     <PageHead art={<ReportSun />}>
-      <Issue>Open Hands Foundation · Annual report</Issue>
+      <Issue>{site.name} · Annual report</Issue>
       <PageTitle>{reportYear} Impact Report</PageTitle>
-      <Lede>A year of groceries on tables, books opened, drafts sealed and first shifts worked across Providence.</Lede>
+      <Lede>A year of groceries on tables, books opened, drafts sealed and first shifts worked{serviceArea ? ` across ${serviceArea}` : ''}.</Lede>
     </PageHead>
 
     <ImpactTally><Heading>The headline tally</Heading></ImpactTally>

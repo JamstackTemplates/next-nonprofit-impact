@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, hub } from '../content/business';
+import { site } from '../lib/site';
 import { faq, ways } from '../content/giving';
 import { InkIcon, PaperClip } from './print-art';
 import { TextAction } from './print-layout';
@@ -14,10 +15,14 @@ export function WaysToGive({ children }: { children: ReactNode }) {
         <span aria-hidden="true" className="font-display text-lg text-accent-ink">{String(index + 1).padStart(2, '0')}</span>
         <InkIcon className="mt-0.5 size-5 shrink-0 text-accent-ink" name={action === 'mail' ? 'envelope' : action === 'dropoff' ? 'basket' : 'heart'} />
         <div className="min-w-0"><h3 className="text-lg">{title}</h3>
-          <p className="mt-2">{how}{action === 'mail' ? ` ${business.name} and mail it to:` : null}</p>
-          {action === 'mail' ? <div className="mt-2"><HubAddress name /></div> : null}
-          {action === 'dropoff' ? <div className="mt-2"><TextAction href="/volunteer/#hub-hours">See hub hours</TextAction></div> : null}
-          {action === 'contact' ? <div className="mt-2"><TextAction href="/contact/">Send an enquiry</TextAction></div> : null}
+          <p className="mt-2">{action === 'mail'
+            ? hub ? `${how} ${site.name} and mail it to:` : 'Contact us for mailing instructions.'
+            : how}</p>
+          {action === 'mail' && hub && <div className="mt-2"><HubAddress name /></div>}
+          {action === 'dropoff' && hub && <div className="mt-2">
+            <TextAction href="/volunteer/#hub-hours">{business.hours.length ? 'See hub hours' : 'See hub details'}</TextAction>
+          </div>}
+          {(action === 'contact' || !hub) && <div className="mt-2"><TextAction href="/contact/">Send an enquiry</TextAction></div>}
         </div>
       </li>)}
     </ol>

@@ -1,3 +1,4 @@
+import { business, hub } from '../../content/business';
 import { pageMetadata } from '../../lib/metadata';
 import { Issue, Lede, PageHead, PageTitle } from '../../components/page-head';
 import { TallyMarks } from '../../components/print-art';
@@ -5,7 +6,7 @@ import { Heading, Paragraph, Spread, TextAction } from '../../components/print-l
 import { RoleBoard } from '../../components/role-board';
 import { HubBand, OrientationSpread, Step, Steps } from '../../components/volunteer-spreads';
 
-export const metadata = pageMetadata('/volunteer/', 'Volunteer', 'Find an Open Hands volunteer role, choose an orientation and get directions to the Volunteer Hub in Providence.');
+export const metadata = pageMetadata('/volunteer/', 'Volunteer', 'Find a volunteer role, check upcoming orientation dates and get in touch with the team.');
 
 export default function VolunteerPage() {
   return <>
@@ -19,7 +20,7 @@ export default function VolunteerPage() {
       <Heading>How it works</Heading>
       <Steps>
         <Step number={1} icon="hand" title="Pick a role">Look through the flyers for the time, age and skills each team needs.</Step>
-        <Step number={2} icon="calendar" title="Come to an orientation">Meet the team at the Volunteer Hub and talk through what you’d like to do.</Step>
+        <Step number={2} icon="calendar" title="Come to an orientation">Meet the team and talk through what you’d like to do.</Step>
         <Step number={3} icon="heart" title="Plan your first shift">We’ll arrange a first shift with your team after orientation.</Step>
       </Steps>
     </Spread>
@@ -30,12 +31,14 @@ export default function VolunteerPage() {
 
     <OrientationSpread>
       <Heading>Orientation dates</Heading>
-      <Paragraph>Drop by the Volunteer Hub to meet the team and ask about a role.</Paragraph>
+      <Paragraph>Ask the volunteer team about attending an orientation.</Paragraph>
     </OrientationSpread>
 
     <HubBand>
-      <Heading>Visit the Volunteer Hub</Heading>
-      <Paragraph>Come by during opening hours for drop-in orientation or donation drop-off.</Paragraph>
+      <Heading>{hub ? 'Visit the Volunteer Hub' : 'Talk to the volunteer team'}</Heading>
+      <Paragraph>{hub && business.hours.length
+        ? 'Come by during opening hours for drop-in orientation or donation drop-off.'
+        : 'Get in touch to arrange an orientation or donation drop-off.'}</Paragraph>
       <div className="mt-5 text-sun"><TextAction href="/contact/">Ask about a role</TextAction></div>
     </HubBand>
   </>;

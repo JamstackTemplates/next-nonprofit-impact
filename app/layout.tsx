@@ -4,7 +4,7 @@ import { ThemeProvider } from 'jamstacks';
 import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
-import { business } from '../content/business';
+import { introduction } from '../content/business';
 import { site } from '../lib/site';
 import '@fontsource/bowlby-one/latin-400.css';
 import '@fontsource/lato/latin-400.css';
@@ -15,8 +15,8 @@ import '@fontsource/gloria-hallelujah/latin-400.css';
 import './tailwind.input.css';
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.description,
+  title: { default: site.name, template: `%s — ${site.name}` },
+  description: site.description || introduction,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
 };
 

@@ -1,33 +1,39 @@
-import { business } from '../content/business.ts';
+import { business, hub, introduction, serviceArea } from '../content/business.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
 export function businessStructuredData() {
   const url = absoluteUrl('/');
-  const { hub } = business;
-  const address = {
+  const address = hub ? {
     '@type': 'PostalAddress',
-    streetAddress: `${hub.floor}, ${hub.street}`,
+    streetAddress: hub.street,
     addressLocality: hub.city,
-    addressRegion: hub.region,
-    postalCode: hub.zip,
+    ...(hub.region ? { addressRegion: hub.region } : {}),
+    ...(hub.postcode ? { postalCode: hub.postcode } : {}),
     addressCountry: hub.country,
-  };
+  } : null;
+  const openingHoursSpecification = business.hours.filter(entry => entry.opens && entry.closes).map(entry => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${entry.day}`,
+    opens: entry.opens,
+    closes: entry.closes,
+  }));
+
   return {
     '@context': 'https://schema.org', '@type': 'NGO',
-    name: business.name, description: business.description, email: business.email,
-    telephone: business.phone, ...(url ? { url } : {}), address,
-    areaServed: { '@type': 'City', name: `${hub.city}, ${hub.region}` },
-    location: {
-      '@type': 'Place',
-      name: hub.name,
-      address,
-      openingHoursSpecification: hub.hours.filter(entry => entry.opens && entry.closes).map(entry => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: `https://schema.org/${entry.day}`,
-        opens: entry.opens,
-        closes: entry.closes,
-      })),
-    },
+    name: site.name, description: site.description || introduction, email: business.email,
+    ...(business.phoneNumber ? { telephone: business.phoneNumber } : {}),
+    ...(url ? { url } : {}),
+    ...(address ? { address } : {}),
+    ...(serviceArea ? { areaServed: serviceArea } : {}),
+    ...(address || openingHoursSpecification.length ? {
+      location: {
+        '@type': 'Place',
+        name: 'Volunteer Hub',
+        ...(address ? { address } : {}),
+        ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
+      },
+    } : {}),
   };
 }
 

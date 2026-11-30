@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { business, hub } from '../content/business';
 import { site } from '../lib/site';
 import { JamstacksSupportForm } from './jamstacks-support-form';
 import { HalftoneBand, InkIcon, PaperClip, Staple } from './print-art';
@@ -38,7 +38,7 @@ export function EmailFallback({ children }: Copy) {
 export function ContactCards({ children }: Copy) {
   return <section aria-labelledby="contact-heading" className="print-grain relative border border-line bg-surface p-5 shadow-[4px_5px_0_var(--line),8px_9px_0_var(--raised)] sm:p-7">
     <PaperClip />{children}
-    <div className="my-5 flex items-start gap-3 border-b border-line pb-5">
+    <div className={`mt-5 flex items-start gap-3 ${hub || business.hours.length ? 'mb-5 border-b border-line pb-5' : ''}`}>
       <InkIcon name="envelope" className="mt-1 size-6 shrink-0 text-accent-ink" /><PublicContact copy />
     </div>
     <HubDetails map />

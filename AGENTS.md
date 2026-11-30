@@ -17,7 +17,7 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` owns the shared name, contact details, hub address and hours, and enquiries copy.
+`content/business.ts` owns the Jamstacks setup literals for the hero headline, introduction, email, phone, service area, hub address and opening schedule, plus directions and enquiries copy.
 Write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/` for values the site reads programmatically.
@@ -25,8 +25,7 @@ own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed
 allocation and milestones. `content/stories.ts` owns the participant stories. `content/volunteer.ts`
 owns roles, openings and orientation dates. `content/giving.ts` owns giving levels, ways and FAQs.
 `tests/content.test.ts` validates IDs, required fields, prices, availability and references with
-item-specific failures. Document owner-edit fields in README.md. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+item-specific failures. Document owner-edit fields in README.md. Edit the site name, search description and time zone in site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 

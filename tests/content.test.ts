@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business, phoneHref } from '../content/business.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { business, headline, hub, introduction, serviceArea } from '../content/business.ts';
 import { faq, levels, ways } from '../content/giving.ts';
 import { allocation, milestones, reportYear, stats } from '../content/impact.ts';
 import { programs } from '../content/programs.ts';
@@ -31,14 +32,16 @@ function programReference(item: string, programId: string) {
 }
 
 test('business contact details and hub hours are editable and valid', () => {
-  const { name, tagline, introduction, description, hub, enquiries } = business;
-  requiredText('business', { name, tagline, introduction, description });
-  const { hours, ...address } = hub;
-  requiredText('business.hub', address);
-  requiredText('business.enquiries', enquiries);
+  requiredText('site', { name: config.name, description: config.description, headline, introduction });
+  requiredText('business.enquiries', business.enquiries);
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.match(phoneHref, /^tel:\+1\d{10}$/, 'business.phone: valid US public phone number required');
-  validateHours(hours);
+  if (business.phone) assert.match(business.phoneNumber, /^\+?\d{5,}$/);
+  if (business.hours.length) validateHours(business.hours);
+  if (hub) {
+    requiredText('hub', { street: hub.street, city: hub.city, country: hub.country });
+    assert.match(hub.country, /^[A-Z]{2}$/);
+    assert.ok(hub.mapAddress.includes(hub.street));
+  }
 });
 
 test('each program has a URL-safe ID, visit details, illustration and two figures', () => {
@@ -131,10 +134,17 @@ test('NGO schema uses the shared address and hours, and JSON-LD escapes closing 
   const ngo = businessStructuredData();
   assert.equal(ngo['@type'], 'NGO');
   assert.equal(ngo.email, business.email);
-  assert.equal(ngo.telephone, business.phone);
-  assert.equal(ngo.address.postalCode, business.hub.zip);
-  assert.equal(ngo.areaServed.name, `${business.hub.city}, ${business.hub.region}`);
-  assert.equal(ngo.location.openingHoursSpecification.length, business.hub.hours.filter(item => item.opens).length);
+  assert.equal(ngo.telephone, business.phoneNumber || undefined);
+  assert.equal(ngo.address?.streetAddress, hub?.street);
+  assert.equal(ngo.address?.postalCode, hub?.postcode || undefined);
+  assert.equal(ngo.address?.addressCountry, hub?.country);
+  assert.equal(ngo.areaServed, serviceArea || undefined);
+  const openDays = business.hours.filter(day => day.opens && day.closes);
+  assert.deepEqual(
+    ngo.location?.openingHoursSpecification?.map(day => [day.dayOfWeek, day.opens, day.closes]),
+    openDays.length ? openDays.map(day => [`https://schema.org/${day.day}`, day.opens, day.closes]) : undefined,
+  );
+  if (!hub && !openDays.length) assert.ok(!Object.hasOwn(ngo, 'location'));
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(value);
   assert.ok(!encoded.includes('<'), 'JSON-LD must escape <');

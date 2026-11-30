@@ -1,0 +1,29 @@
+{
+  "domain": "elanorchardtrust.example",
+  "values": {
+    "name": "Élan & Orchard Trust",
+    "timeZone": "Europe/London",
+    "description": "An Edinburgh charity bringing practical help to local households through shared meals, learning sessions, home visits and skills workshops.",
+    "headline": "Make room for brighter days",
+    "introduction": "From our community kitchen to the skills workshop, residents find practical support and time to build their confidence.",
+    "email": "welcome@elanorchardtrust.example",
+    "phone": "0131 496 0146",
+    "serviceArea": "Edinburgh",
+    "address": {
+      "streetAddress": "Suite 3, 18 Queensferry Street",
+      "addressLocality": "Edinburgh",
+      "addressRegion": "SCT",
+      "postalCode": "EH2 4ND",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "10:00–16:00",
+      "tuesday": "11:00–18:00",
+      "wednesday": "11:00–18:00",
+      "thursday": "12:00–19:00",
+      "friday": "10:00–15:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

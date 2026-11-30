@@ -1,4 +1,4 @@
-import { business } from '../../content/business';
+import { business, hub } from '../../content/business';
 import { pageMetadata } from '../../lib/metadata';
 import { ContactCards, ContactHeading, ContactLetter, ContactSpread, EmailFallback, LetterHeading, MessageTips } from '../../components/contact-spread';
 import { Issue, Lede, PageHead, PageTitle } from '../../components/page-head';
@@ -26,7 +26,7 @@ export default function ContactPage() {
           <li>A phone number if you’d prefer a call</li>
         </MessageTips>
       </ContactLetter>
-      <ContactCards><ContactHeading>{business.hub.name}</ContactHeading></ContactCards>
+      <ContactCards><ContactHeading>{hub ? 'Volunteer Hub' : 'Contact details'}</ContactHeading></ContactCards>
     </ContactSpread>
   </>;
 }

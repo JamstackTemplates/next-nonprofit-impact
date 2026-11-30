@@ -1,4 +1,4 @@
-import { business } from '../content/business';
+import { headline, introduction } from '../content/business';
 import { reportYear } from '../content/impact';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 import { pageMetadata } from '../lib/metadata';
@@ -14,8 +14,8 @@ export default function HomePage() {
   return <>
     <HomeHero>
       <HomeWordmark />
-      <HomeHeading>{business.tagline}</HomeHeading>
-      <Lede>{business.introduction}</Lede>
+      <HomeHeading>{headline}</HomeHeading>
+      <Lede>{introduction}</Lede>
       <HeroActions>
         <Action href="/give/">See how to give</Action>
         <Action href="/volunteer/" quiet>Find a volunteer role</Action>

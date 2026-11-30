@@ -38,7 +38,7 @@ The backing components own markup, layout and interactions. Shared fields are ke
 
 | File | Fields |
 | --- | --- |
-| `content/business.ts` | `name`, `tagline`, `introduction`, `description`, `email`, `phone`, `hub` address and directions, `hub.hours`, `enquiries`, and `demoNotice`. Rename in both this file and `site.config.json`. Keep `description` and the public config description in sync. |
+| `content/business.ts` | Homepage headline and introduction, email, phone, service area, hub address, directions, opening schedule and enquiries. |
 | `content/programs.ts` | Each program's stable fragment `id`, `name`, `summary`, `serves`, `schedule`, `location`, motif `icon` and spot-colour `accent`. |
 | `content/impact.ts` | `reportYear`, `stats` with whole-number `value`, `label`, optional `unit`, `period`, `headline` and `programId` (null for organisation-wide figures), `allocation` in whole `cents` totalling 100, and `milestones` with `month` as YYYY-MM, `title` and `detail`. |
 | `content/stories.ts` | Each story's `id`, `programId`, fictitious first `name`, `quote`, `story` and `featured`. Flag exactly one story. |
@@ -46,6 +46,12 @@ The backing components own markup, layout and interactions. Shared fields are ke
 | `content/giving.ts` | `levels` with whole US dollar `amount`, `provides` and `programId`, `ways` with `title`, `how` and `action`, and `faq` with `question` and `answer`. |
 | `lib/structured-data.ts` | NGO, area served and hub hours markup derived from business content. |
 | `app/tailwind.input.css`, `components/print-art.tsx` | Theme tokens, print styles, textures and artwork. `app/icon.svg` and `public/og.png` provide the favicon and fixed social artwork. |
+
+The Jamstacks setup form fills in the organisation details when the site is created. To edit them
+later, update the name, search description and time zone in `site.config.json`, and the hero copy,
+contact details, address and hours in `content/business.ts`. Keep the five address lines in order
+and leave the region or postcode line empty if needed. An empty phone, service area, address or
+schedule hides that detail. Review sample programs, figures and stories before using the site live.
 
 IDs use lowercase letters, numbers and hyphens. Keep IDs stable when editing existing items
 because references and deep links depend on them. For new collections, add tests that name the
@@ -56,8 +62,8 @@ item when a field or reference is invalid.
   and Home counts one additional open role. The count measures how many roles have openings.
 - **Correct an impact figure.** Edit `stats` → `meals-shared` → `value` in `content/impact.ts`.
   After rebuilding, the hero insert and the Home and Impact tallies all show that value.
-- **Change visiting hours.** Edit `business.hub.hours` in `content/business.ts`. Each weekday
-  needs one entry. Omit both times for a closed day. Intervals are on the same day.
+- **Change visiting hours.** Edit `openingSchedule` in `content/business.ts`. Use same-day entries
+  such as `Mo-Fr 09:00–17:00; Sa 09:00–13:00` and omit any closed days.
   The configured IANA zone is used for the browser's open status and orientation dates,
   refreshed each minute. The static page shows weekly hours and the full orientation schedule.
 

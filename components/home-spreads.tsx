@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { business } from '../content/business';
+import { hub, serviceArea } from '../content/business';
+import { site } from '../lib/site';
 import { formatCount, reportYear, stats } from '../content/impact';
 import { programs } from '../content/programs';
 import { openRoleCount } from '../content/volunteer';
@@ -16,7 +17,7 @@ export function HomeHero({ children }: { children: ReactNode }) {
       <div className="relative z-3">
         {children}
         <nav aria-label="Our four programs" className="mt-7 border-t border-dashed border-line pt-4 md:mt-8">
-          <p className="mb-2.5 font-note text-sm text-muted">Four ways we show up across Providence:</p>
+          <p className="mb-2.5 font-note text-sm text-muted">Four ways we show up{serviceArea ? ` across ${serviceArea}` : ''}:</p>
           <ul className="flex flex-wrap gap-2">
             {programs.map(program => <li key={program.id}>
               <SiteLink href={`/programs/#${program.id}`} className="hero-program-pill">
@@ -43,8 +44,8 @@ export function HomeHero({ children }: { children: ReactNode }) {
 
 export function HomeHeading({ children }: { children: string }) {
   const lastSpace = children.lastIndexOf(' ');
-  return <h1 className="hero-title">
-    {lastSpace >= 0 ? <>{children.slice(0, lastSpace)}<br /></> : null}
+  return <h1 className="hero-title wrap-anywhere">
+    {lastSpace >= 0 ? <>{children.slice(0, lastSpace)}{' '}<br /></> : null}
     <span className="overprint">{children.slice(lastSpace + 1)}</span>
   </h1>;
 }
@@ -111,8 +112,10 @@ export function VolunteerTeaser({ children }: { children: ReactNode }) {
 export function HomeWordmark() {
   return <p className="eyebrow mb-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-accent-ink md:mb-5">
     <InkSwatches />
-    <span>{business.name}</span>
-    <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent-ink" />
-    <span>{business.hub.city}, {business.hub.region}</span>
+    <span className="wrap-anywhere">{site.name}</span>
+    {hub && <>
+      <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent-ink" />
+      <span className="wrap-anywhere">{[hub.city, hub.region].filter(Boolean).join(', ')}</span>
+    </>}
   </p>;
 }

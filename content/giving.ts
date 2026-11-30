@@ -26,7 +26,7 @@ export const ways: readonly GivingWay[] = [
   { id: 'pledge', title: 'Pledge enquiry', how: 'Tell us what you’re considering and which program you’d like to support.', action: 'contact' },
   { id: 'cheque', title: 'Cheque by mail', how: 'Make your cheque payable to', action: 'mail' },
   { id: 'matching', title: 'Workplace matching', how: 'Ask your employer about matching gifts, then get in touch for the details they need.', action: 'contact' },
-  { id: 'goods', title: 'Goods drop-off', how: 'Ask what the programs need before bringing goods to the Volunteer Hub during opening hours.', action: 'dropoff' },
+  { id: 'goods', title: 'Goods drop-off', how: 'Ask what the programs need and how to get your goods to us.', action: 'dropoff' },
   { id: 'sponsor-drive', title: 'Sponsor a drive', how: 'Tell us about your group, the drive you have in mind and the dates that work for you.', action: 'contact' },
 ];
 
@@ -34,5 +34,5 @@ export const faq = [
   { id: 'cards', question: 'Do you take card payments on this site?', answer: 'No. Send a pledge enquiry and we reply with giving details.' },
   { id: 'receipt', question: 'Will I get a receipt?', answer: 'Yes, once your gift has been received.' },
   { id: 'choose-program', question: 'Can I choose a program?', answer: 'Yes. Name the program you’d like to support in your giving enquiry.' },
-  { id: 'give-goods', question: 'Can I give goods instead?', answer: 'Yes. Ask the hub what it needs before dropping by with groceries, books or supplies.' },
+  { id: 'give-goods', question: 'Can I give goods instead?', answer: 'Yes. Ask us what groceries, books or supplies the programs can use.' },
 ];

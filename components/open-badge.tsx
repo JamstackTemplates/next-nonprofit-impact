@@ -7,6 +7,7 @@ import { site } from '../lib/site';
 export function OpenBadge({ hours }: { hours: readonly OpeningHours[] }) {
   const [label, setLabel] = useState('');
   useEffect(() => {
+    if (!hours.length || !site.timeZone) return;
     const update = () => setLabel(openingLabel(hours, site.timeZone));
     update();
     const timer = setInterval(update, 60_000);

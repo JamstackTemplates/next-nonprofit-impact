@@ -6,7 +6,7 @@ import { NeighbourhoodHeroArt } from '../../components/print-art';
 import { Action, ClosingBand, Heading, Paragraph } from '../../components/print-layout';
 import { ProgramChapter, ProgramDetail } from '../../components/program-chapter';
 
-export const metadata = pageMetadata('/programs/', 'Programs', 'Find out who the four Open Hands programs serve, when they run and where to find them across Providence.');
+export const metadata = pageMetadata('/programs/', 'Programs', 'Learn who the programs serve, when they run and how to take part.');
 
 export default function ProgramsPage() {
   return <>

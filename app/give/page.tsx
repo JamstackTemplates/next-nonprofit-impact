@@ -23,7 +23,7 @@ export default function GivePage() {
 
     <WaysToGive>
       <Heading>Ways to give</Heading>
-      <Paragraph>You can ask about a pledge, mail a cheque, bring goods to the hub or get your workplace involved.</Paragraph>
+      <Paragraph>Ask about a pledge, giving by cheque, donating goods or getting your workplace involved.</Paragraph>
     </WaysToGive>
 
     <DollarAllocation><Heading>Where each dollar goes</Heading></DollarAllocation>

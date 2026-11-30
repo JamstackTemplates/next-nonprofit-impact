@@ -5,7 +5,7 @@ import { asset } from '../lib/paths';
 export function NeighbourhoodHeroArt({
   className = '',
   priority = false,
-  alt = 'Risograph illustration of a Providence neighbourhood showing the Pantry on Wheels grocery van, a volunteer reading with a child on porch steps, a warm home being weather-stripped, and a teenager shaking hands with a job mentor beneath a marigold sun.',
+  alt = 'Risograph illustration of a neighbourhood showing the Pantry on Wheels grocery van, a volunteer reading with a child on porch steps, a warm home being weather-stripped, and a teenager shaking hands with a job mentor beneath a marigold sun.',
 }: {
   className?: string;
   priority?: boolean;

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business, hub } from '../content/business';
 import { OrientationDates } from './orientation-dates';
 import { HalftoneBand, InkIcon, TornEdge } from './print-art';
 import { TimeZoneNote } from './time-zone-note';
@@ -26,7 +27,7 @@ export function OrientationSpread({ children }: { children: ReactNode }) {
 export function HubBand({ children }: { children: ReactNode }) {
   return <section id="hub-hours" className="night-band print-grain relative py-12 md:py-18">
     <TornEdge /><HalftoneBand />
-    <div className="wrap relative grid gap-8 md:grid-cols-2 md:gap-13">
+    <div className={`wrap relative grid gap-8 ${hub || business.hours.length ? 'md:grid-cols-2 md:gap-13' : ''}`}>
       <div>{children}</div><HubDetails dark />
     </div>
   </section>;
